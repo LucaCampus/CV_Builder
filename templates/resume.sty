@@ -1,0 +1,39 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{templates/resume}[2026/12/27 Single-column A4 resume]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage[a4paper,margin=17mm]{geometry}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\urlstyle{same}
+\titleformat{\section}{\normalfont\fontsize{12}{15}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist[itemize]{leftmargin=1.35em,topsep=2pt,itemsep=2.5pt,parsep=0pt}
+
+\newcommand{\ResumeHeader}[4]{%
+  {\fontsize{24}{28}\selectfont\bfseries #1\par}
+  #2\par
+  \href{mailto:#3}{#3}\if\relax\detokenize{#4}\relax\else\enspace\textbar\enspace #4\fi\par
+}
+% Inline metadata is intentionally in natural reading order.
+\newcommand{\Entry}[2]{%
+  \par\addvspace{4pt}\noindent\textbf{#1}%
+  \if\relax\detokenize{#2}\relax\else\enspace\textbar\enspace #2\fi\par\nobreak
+}
+\newcommand{\Organization}[2]{\Entry{#1}{#2}}
+\newcommand{\Role}[2]{\noindent\textbf{#1}\enspace\textbar\enspace #2\par\nobreak}
+\newcommand{\Degree}[2]{\noindent #1\enspace\textbar\enspace #2\par\nobreak}
+\newcommand{\Project}[2]{\Entry{#1}{#2}}
+\input{templates/candidate.tex}

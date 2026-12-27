@@ -1,0 +1,14 @@
+output/*
+!output/.gitkeep
+/applications/**/*.pdf
+/applications/**/overleaf.zip
+tmp/pdfs/
+__pycache__/
+.venv/
+.env
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
